@@ -126,13 +126,12 @@ export default function CartPage() {
                     </span>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => openFarmModal()}
-                  className="px-4 py-2 rounded-xl bg-[#1B5E20] hover:bg-[#2E7D32] text-white font-bold text-xs shrink-0 cursor-pointer shadow-xs transition-colors"
+                <Link
+                  href="/farm"
+                  className="px-4 py-2 rounded-xl bg-[#1B5E20] hover:bg-[#2E7D32] text-white font-bold text-xs shrink-0 shadow-xs transition-colors"
                 >
                   Open Paykop Farm App
-                </button>
+                </Link>
               </div>
             )}
 

@@ -368,14 +368,13 @@ function SearchContent() {
               </p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={() => openFarmModal()}
-            className="px-5 py-2.5 rounded-full bg-[#1B5E20] hover:bg-[#2E7D32] text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-all cursor-pointer shrink-0"
+          <Link
+            href="/farm"
+            className="px-5 py-2.5 rounded-full bg-[#1B5E20] hover:bg-[#2E7D32] text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-all shrink-0"
           >
             <span>Search in Paykop Farm</span>
             <ExternalLink className="w-3.5 h-3.5" />
-          </button>
+          </Link>
         </div>
       )}
 

@@ -505,49 +505,79 @@ function BloodContent() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
           <div className="bg-white w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-3xl shadow-2xl border border-gray-100 p-6 space-y-4">
             <h3 className="font-bold text-lg text-gray-900">Post emergency blood request</h3>
-            <form onSubmit={handleRaiseRequest} className="space-y-3">
-              <input
-                required
-                placeholder="Patient name *"
-                value={patientName}
-                onChange={(e) => setPatientName(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm"
-              />
-              <select
-                value={requestBloodType}
-                onChange={(e) => setRequestBloodType(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm font-bold"
-              >
-                {["A+", "O+", "B+", "AB+", "A-", "O-", "B-", "AB-"].map((bg) => (
-                  <option key={bg} value={bg}>
-                    {bg}
-                  </option>
-                ))}
-              </select>
-              <input
-                type="number"
-                min="1"
-                required
-                placeholder="Units needed *"
-                value={unitsNeeded}
-                onChange={(e) => setUnitsNeeded(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm"
-              />
-              <input
-                required
-                placeholder="Hospital name *"
-                value={hospital}
-                onChange={(e) => setHospital(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm"
-              />
-              <input
-                required
-                maxLength={10}
-                placeholder="Contact phone *"
-                value={contactPhone}
-                onChange={(e) => setContactPhone(e.target.value.replace(/\D/g, ""))}
-                className="w-full px-3 py-2.5 rounded-xl border border-gray-200 text-sm"
-              />
+            <form onSubmit={handleRaiseRequest} className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                  Patient Name *
+                </label>
+                <input
+                  required
+                  placeholder="e.g. Ramesh Kumar"
+                  value={patientName}
+                  onChange={(e) => setPatientName(e.target.value)}
+                  className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                  Blood Group *
+                </label>
+                <select
+                  value={requestBloodType}
+                  onChange={(e) => setRequestBloodType(e.target.value)}
+                  className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-bold text-gray-900"
+                >
+                  {["A+", "O+", "B+", "AB+", "A-", "O-", "B-", "AB-"].map((bg) => (
+                    <option key={bg} value={bg}>
+                      {bg}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                  Units Needed *
+                </label>
+                <input
+                  type="number"
+                  min="1"
+                  required
+                  placeholder="e.g. 2"
+                  value={unitsNeeded}
+                  onChange={(e) => setUnitsNeeded(e.target.value)}
+                  className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                  Hospital Name *
+                </label>
+                <input
+                  required
+                  placeholder="e.g. Apollo Hospital, Jubilee Hills"
+                  value={hospital}
+                  onChange={(e) => setHospital(e.target.value)}
+                  className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1.5">
+                  Contact Phone *
+                </label>
+                <input
+                  required
+                  maxLength={10}
+                  placeholder="98765 43210"
+                  value={contactPhone}
+                  onChange={(e) => setContactPhone(e.target.value.replace(/\D/g, ""))}
+                  className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm"
+                />
+              </div>
+
               <div className="flex gap-2 pt-2">
                 <button
                   type="submit"

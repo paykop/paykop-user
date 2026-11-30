@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   X,
   Sprout,
@@ -15,10 +16,11 @@ import {
   Layers,
   Sparkles,
 } from "lucide-react";
-import { launchFarmApp, FarmModalDetail } from "@/lib/farm/launch";
+import { FarmModalDetail } from "@/lib/farm/launch";
 import { toast } from "@/lib/toast";
 
 export function FarmModal() {
+  const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [detail, setDetail] = useState<FarmModalDetail | null>(null);
   const [copied, setCopied] = useState(false);
@@ -39,11 +41,11 @@ export function FarmModal() {
   const handleLaunch = async () => {
     setIsLaunching(true);
     try {
-      await launchFarmApp({
-        productId: detail?.productId,
-        fallbackToModal: false,
-      });
-      toast.success("Opening Paykop Farm App...");
+      const target = detail?.productId
+        ? `/farm?productId=${encodeURIComponent(String(detail.productId))}`
+        : "/farm";
+      setIsOpen(false);
+      router.push(target);
     } finally {
       setIsLaunching(false);
     }

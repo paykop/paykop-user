@@ -210,13 +210,10 @@ export function Header() {
                       </Link>
 
                       <div className="pt-2 mt-2 border-t border-slate-100">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setIsCategoryOpen(false);
-                            openFarmModal();
-                          }}
-                          className="w-full text-left px-4 py-2.5 text-xs font-bold text-emerald-800 hover:bg-emerald-50 flex items-center justify-between transition-colors cursor-pointer"
+                        <Link
+                          href="/farm"
+                          onClick={() => setIsCategoryOpen(false)}
+                          className="w-full text-left px-4 py-2.5 text-xs font-bold text-emerald-800 hover:bg-emerald-50 flex items-center justify-between transition-colors"
                         >
                           <span className="flex items-center gap-2">
                             <Sprout className="w-4 h-4 text-emerald-600" />
@@ -225,25 +222,24 @@ export function Header() {
                           <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
                             Farm App
                           </span>
-                        </button>
+                        </Link>
                       </div>
                     </div>
                   </div>
                 )}
               </div>
 
-              <button
-                type="button"
-                onClick={() => openFarmModal()}
-                className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100 text-xs font-bold transition-all cursor-pointer shadow-2xs"
-                title="Launch Paykop Farm Application"
+              <Link
+                href="/farm"
+                className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100 text-xs font-bold transition-all shadow-2xs"
+                title="Open Paykop Farm"
               >
                 <Sprout className="w-3.5 h-3.5 text-emerald-700" />
                 <span>Paykop Farm</span>
                 <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-emerald-200/80 text-emerald-900 font-semibold">
                   App
                 </span>
-              </button>
+              </Link>
             </div>
 
             <div className="flex-1 min-w-0 max-w-2xl relative" ref={searchRef} data-tour="search-input">
@@ -293,7 +289,7 @@ export function Header() {
                       type="button"
                       onClick={() => {
                         setShowSuggestions(false);
-                        openFarmModal();
+                        router.push("/farm");
                       }}
                       className="w-full text-left p-3.5 bg-gradient-to-r from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 border-b border-emerald-100 flex items-start gap-3 cursor-pointer transition-all"
                     >
@@ -508,29 +504,25 @@ export function Header() {
                 <Briefcase className="w-3.5 h-3.5" /> Agent
               </Link>
             )}
-            <button
-              type="button"
-              onClick={() => openFarmModal()}
-              className="ml-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200 transition-colors cursor-pointer"
+            <Link
+              href="/farm"
+              className="ml-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200 transition-colors"
             >
               <Sprout className="w-3.5 h-3.5 text-emerald-600" />
               <span>Paykop Farm App</span>
               <span className="text-[9px] uppercase px-1.5 py-0.2 rounded-full bg-emerald-200 text-emerald-900 font-extrabold">
                 Dedicated App
               </span>
-            </button>
+            </Link>
           </nav>
         </div>
 
         {isMobileMenuOpen && (
           <div className="lg:hidden border-t border-slate-200 bg-white p-4 grid grid-cols-2 gap-2 text-xs font-semibold">
-            <button
-              type="button"
-              onClick={() => {
-                setIsMobileMenuOpen(false);
-                openFarmModal();
-              }}
-              className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 flex items-center justify-between col-span-2 font-bold cursor-pointer"
+            <Link
+              href="/farm"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 flex items-center justify-between col-span-2 font-bold"
             >
               <span className="flex items-center gap-2">
                 <Sprout className="w-4 h-4 text-emerald-700" />
@@ -539,7 +531,7 @@ export function Header() {
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900 font-extrabold">
                 Separate App
               </span>
-            </button>
+            </Link>
             <button
               type="button"
               onClick={() => {
