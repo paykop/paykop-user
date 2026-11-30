@@ -466,9 +466,10 @@ export const api = {
 
     createBooking: (data: {
       service_id: number;
-      booking_time: string;
-      address?: string;
-      notes?: string;
+      type: string;
+      scheduled_at: string;
+      payment_method?: "online" | "cash";
+      address_id?: string;
     }) =>
       apiClient<Booking>("/bookings", {
         method: "POST",
