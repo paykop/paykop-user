@@ -111,7 +111,9 @@ function SellersContent() {
           )}
           <form onSubmit={handleCreate} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1">First name</label>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                First name <span className="text-red-500">*</span>
+              </label>
               <input
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
@@ -120,7 +122,9 @@ function SellersContent() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1">Last name</label>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Last name <span className="text-red-500">*</span>
+              </label>
               <input
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
@@ -129,7 +133,9 @@ function SellersContent() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1">Phone</label>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Phone <span className="text-red-500">*</span>
+              </label>
               <div className="flex rounded-xl border border-gray-200 overflow-hidden">
                 <span className="px-3 py-2.5 bg-gray-50 text-xs font-semibold border-r border-gray-200">+91</span>
                 <input

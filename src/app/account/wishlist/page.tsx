@@ -13,12 +13,13 @@ import { queryKeys } from "@/lib/queries/keys";
 
 export default function WishlistPage() {
   const queryClient = useQueryClient();
-  const { data: items = [], isLoading: loading } = useWishlist();
+  const { data: rawItems, isLoading: loading } = useWishlist();
+  const items = Array.isArray(rawItems) ? rawItems : [];
   const addToCart = useAddToCart();
 
-  const handleRemove = async (productId: number) => {
+  const handleRemove = async (wishlistItemId: number) => {
     try {
-      await api.wishlist.remove(productId);
+      await api.wishlist.remove(wishlistItemId);
       queryClient.invalidateQueries({ queryKey: queryKeys.wishlist });
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : "Failed to remove item");
@@ -81,9 +82,10 @@ export default function WishlistPage() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {items.map((item) => {
+            const targetId = item.product_id ?? item.target_id ?? 0;
             const product = item.product || {
-              id: item.product_id,
-              title: `Product #${item.product_id}`,
+              id: targetId,
+              title: `${item.target_type === "service" ? "Service" : "Product"} #${targetId}`,
               price: 0,
               images: [],
             };
@@ -121,7 +123,7 @@ export default function WishlistPage() {
                   </button>
 
                   <button
-                    onClick={() => handleRemove(item.product_id)}
+                    onClick={() => handleRemove(item.id)}
                     className="p-2 rounded-xl text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer"
                     title="Remove from Wishlist"
                   >

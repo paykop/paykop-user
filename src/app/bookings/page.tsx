@@ -6,7 +6,8 @@ import { formatPaise } from "@/lib/money";
 import { useBookings } from "@/lib/queries/hooks";
 
 export default function BookingsPage() {
-  const { data: bookings = [], isLoading: loading } = useBookings();
+  const { data: rawBookings, isLoading: loading } = useBookings();
+  const bookings = Array.isArray(rawBookings) ? rawBookings : [];
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
@@ -67,19 +68,25 @@ export default function BookingsPage() {
                 </div>
 
                 <h3 className="font-bold text-base text-gray-900">
-                  {b.service?.title || `Service #${b.service_id}`}
+                  {b.service_title || b.service?.title || `Service #${b.service_id}`}
                 </h3>
 
                 <div className="flex flex-wrap items-center gap-4 text-xs text-gray-500">
                   <div className="flex items-center gap-1">
                     <Calendar className="w-3.5 h-3.5 text-gray-400" />
-                    <span>{b.booking_time}</span>
+                    <span>
+                      {b.scheduled_at
+                        ? new Date(b.scheduled_at).toLocaleString()
+                        : b.booking_time || "Scheduled"}
+                    </span>
                   </div>
 
-                  {b.address && (
+                  {(b.service_location?.address || b.address) && (
                     <div className="flex items-center gap-1">
                       <MapPin className="w-3.5 h-3.5 text-gray-400" />
-                      <span className="truncate max-w-xs">{b.address}</span>
+                      <span className="truncate max-w-xs">
+                        {b.service_location?.address || b.address}
+                      </span>
                     </div>
                   )}
                 </div>
@@ -89,7 +96,7 @@ export default function BookingsPage() {
                 <div className="text-right">
                   <span className="text-[10px] text-gray-400 block">Total Fee</span>
                   <span className="text-sm font-black text-[var(--primary)]">
-                    {formatPaise(b.total_price || b.service?.fees || 0)}
+                    {formatPaise(b.amount_paise ?? b.total_price ?? b.service?.fees ?? 0)}
                   </span>
                 </div>
 
