@@ -1,9 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { Phone, MapPin, Sprout } from "lucide-react";
 import { useLocationStore } from "@/lib/location/store";
 import { useHomeFeed } from "@/lib/queries/hooks";
-import { openFarmModal } from "@/lib/farm/launch";
 
 const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE;
 
@@ -33,13 +33,13 @@ export function PromoBar() {
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
-          <button
-            onClick={() => openFarmModal()}
-            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 hover:bg-emerald-500/30 transition-colors font-medium text-[11px] cursor-pointer"
+          <Link
+            href="/farm"
+            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 hover:bg-emerald-500/30 transition-colors font-medium text-[11px]"
           >
             <Sprout className="w-3 h-3 text-emerald-300" />
             <span>Farm Produce App</span>
-          </button>
+          </Link>
 
           <button
             onClick={openModal}

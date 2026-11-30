@@ -39,14 +39,13 @@ export default function CategoriesIndexPage() {
               All agricultural produce, fresh harvest, seeds, and grains are served through our separate <strong>Paykop Farm</strong> app for weight-based metric measurement and direct farmer sourcing.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => openFarmModal()}
-            className="px-6 py-3.5 rounded-full bg-[#1B5E20] hover:bg-[#2E7D32] text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md transition-all cursor-pointer shrink-0"
+          <Link
+            href="/farm"
+            className="px-6 py-3.5 rounded-full bg-[#1B5E20] hover:bg-[#2E7D32] text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md transition-all shrink-0"
           >
             <span>Explore Paykop Farm App</span>
             <ArrowRight className="w-4 h-4" />
-          </button>
+          </Link>
         </div>
 
         {isLoading ? (

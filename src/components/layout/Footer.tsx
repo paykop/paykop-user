@@ -81,16 +81,15 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-white/70">
               <li><Link href="/categories" className="hover:text-white">Categories</Link></li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => openFarmModal()}
-                  className="hover:text-emerald-300 text-emerald-400 flex items-center gap-1.5 cursor-pointer font-medium"
+                <Link
+                  href="/farm"
+                  className="hover:text-emerald-300 text-emerald-400 flex items-center gap-1.5 font-medium"
                 >
                   <span>Paykop Farm</span>
                   <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700 font-bold">
                     Separate App
                   </span>
-                </button>
+                </Link>
               </li>
               <li><Link href="/services" className="hover:text-white">Services</Link></li>
               <li><Link href="/cart" className="hover:text-white">Cart</Link></li>

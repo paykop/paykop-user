@@ -156,13 +156,13 @@ export default function HomePage() {
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Farm Fresh Harvest</h2>
               <p className="text-xs sm:text-sm text-slate-500">Naturally grown crops and fresh produce with doorstep delivery OTP</p>
             </div>
-            <button
-              onClick={() => openFarmModal()}
-              className="text-xs font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1 cursor-pointer"
+            <Link
+              href="/farm"
+              className="text-xs font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1"
             >
               <span>Explore Farm App</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            </Link>
           </div>
 
           {farmProductsLoading ? (
@@ -177,12 +177,12 @@ export default function HomePage() {
             <div className="p-8 text-center bg-emerald-50/50 rounded-2xl border border-emerald-100 flex flex-col items-center gap-2">
               <Sprout className="w-8 h-8 text-emerald-500" />
               <p className="text-xs font-bold text-slate-700">Fresh harvest arriving daily</p>
-              <button
-                onClick={() => openFarmModal()}
-                className="px-4 py-2 rounded-full bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 cursor-pointer"
+              <Link
+                href="/farm"
+                className="px-4 py-2 rounded-full bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800"
               >
                 Open Paykop Farm App
-              </button>
+              </Link>
             </div>
           )}
         </Container>
@@ -207,14 +207,13 @@ export default function HomePage() {
                   To ensure maximum harvest freshness, weight-based metric purchases (per kg/grams), and direct farmer logistics, all agricultural produce is isolated in our dedicated <strong>Paykop Farm</strong> app. Everything else—retail, home services, blood donations &amp; community causes—stays right here in your single Paykop app!
                 </p>
                 <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => openFarmModal()}
-                    className="px-6 py-3.5 rounded-full bg-white text-[#1B5E20] hover:bg-emerald-50 font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md transition-all cursor-pointer"
+                  <Link
+                    href="/farm"
+                    className="px-6 py-3.5 rounded-full bg-white text-[#1B5E20] hover:bg-emerald-50 font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md transition-all"
                   >
                     <span>Open Paykop Farm App</span>
                     <ArrowRight className="w-4 h-4" />
-                  </button>
+                  </Link>
                   <div className="text-xs text-emerald-200 flex flex-wrap items-center gap-2 px-2">
                     <span>✓ 0% GST Produce</span>
                     <span>•</span>
