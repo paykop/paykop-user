@@ -401,9 +401,11 @@ export interface CartResponse {
 
 export interface WishlistItem {
   id: number;
-  user_id: string;
-  product_id: number;
-  product: Product;
+  user_id?: string;
+  target_type?: "product" | "service" | string;
+  target_id?: number;
+  product_id?: number;
+  product?: Product;
   created_at: string;
 }
 
@@ -470,15 +472,27 @@ export interface PaymentIntentResponse {
 
 export interface Booking {
   id: number;
-  customer_id: string;
-  provider_id: string;
+  customer_id?: string;
+  user_id?: string;
+  provider_id?: string;
   service_id: number;
+  service_title?: string;
   service?: ServiceItem;
-  booking_time: string;
+  type?: string;
+  booking_time?: string;
+  scheduled_at?: string;
   status: "pending" | "confirmed" | "completed" | "cancelled" | string;
-  total_price: number; // paise
+  payment_status?: string;
+  payment_method?: string;
+  total_price?: number; // paise
+  amount_paise?: number; // paise
   notes?: string;
   address?: string;
+  service_location?: {
+    latitude?: number;
+    longitude?: number;
+    address?: string;
+  };
   verification_otp?: string;
   created_at: string;
 }
@@ -506,14 +520,32 @@ export interface SellerSubscription {
   is_active?: boolean;
 }
 
+export interface ConversationParticipant {
+  id: string;
+  first_name?: string;
+  last_name?: string;
+  name?: string;
+  profile_picture_url?: string;
+  bio?: string;
+}
+
 export interface Conversation {
   id: number | string;
   conversation_id?: string;
-  participant_id: string;
-  participant_name: string;
+  buyer_id?: string;
+  seller_id?: string;
+  product_id?: number;
+  service_id?: number;
+  buyer?: ConversationParticipant;
+  seller?: ConversationParticipant;
+  participant_id?: string;
+  participant_name?: string;
   participant_avatar?: string;
-  last_message?: string;
+  last_message?: string | ChatMessage;
+  content?: string;
   last_message_at?: string;
+  created_at?: string;
+  updated_at?: string;
   unread_count?: number;
 }
 
@@ -522,7 +554,9 @@ export interface ChatMessage {
   conversation_id: number | string;
   sender_id: string;
   content: string;
-  timestamp: string;
+  message_type?: string;
+  timestamp?: string;
+  created_at?: string;
   is_read?: boolean;
 }
 
@@ -989,7 +1023,11 @@ export interface RaiseBloodRequestInput {
 // ── Chat (extended) ──────────────────────────────────────────────────────────
 
 export interface CreateConversationRequest {
-  participant_id: string;
+  product_id?: number;
+  service_id?: number;
+  seller_id?: string;
+  provider_id?: string;
+  participant_id?: string;
 }
 
 export interface BookingStatusResponse {

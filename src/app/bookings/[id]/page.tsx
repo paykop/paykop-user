@@ -77,18 +77,24 @@ export default function BookingDetailPage() {
         <div className="flex justify-between items-start">
           <div>
             <h1 className="text-xl font-black text-gray-900">
-              {booking.service?.title || `Service #${booking.service_id}`}
+              {booking.service_title || booking.service?.title || `Service #${booking.service_id}`}
             </h1>
             <p className="text-xs text-gray-500 mt-1">
-              {new Date(booking.booking_time).toLocaleString()}
+              {new Date(booking.scheduled_at || booking.booking_time || booking.created_at).toLocaleString()}
             </p>
           </div>
           <span className="text-[10px] font-bold uppercase px-2 py-1 rounded-full bg-gray-100">
             {statusLabel || booking.status}
           </span>
         </div>
-        <p className="text-sm font-bold text-[var(--primary)]">{formatPaise(booking.total_price)}</p>
-        {booking.address && <p className="text-xs text-gray-600">{booking.address}</p>}
+        <p className="text-sm font-bold text-[var(--primary)]">
+          {formatPaise(booking.amount_paise ?? booking.total_price ?? 0)}
+        </p>
+        {(booking.service_location?.address || booking.address) && (
+          <p className="text-xs text-gray-600">
+            {booking.service_location?.address || booking.address}
+          </p>
+        )}
         {booking.notes && <p className="text-xs text-gray-500">{booking.notes}</p>}
       </div>
 

@@ -265,7 +265,7 @@ function AgentDonationsContent() {
             <form onSubmit={handleCollectSubmit} className="space-y-5">
               {/* Organization Select */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-gray-700">Verified Organization</label>
+                <label className="text-xs font-bold text-gray-700">Verified Organization *</label>
                 {loadingOrgs ? (
                   <div className="py-2 text-xs text-gray-400">Loading verified NGOs...</div>
                 ) : (
@@ -285,7 +285,7 @@ function AgentDonationsContent() {
 
               {/* Amount */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-gray-700">Donation Amount (INR)</label>
+                <label className="text-xs font-bold text-gray-700">Donation Amount (INR) *</label>
                 <div className="relative">
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold text-sm">
                     ₹

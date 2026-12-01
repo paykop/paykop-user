@@ -539,7 +539,9 @@ function SellerDetailContent() {
           </p>
           <form onSubmit={handleSaveProfile} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1">First name</label>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                First name <span className="text-red-500">*</span>
+              </label>
               <input
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
@@ -548,7 +550,9 @@ function SellerDetailContent() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1">Last name</label>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Last name <span className="text-red-500">*</span>
+              </label>
               <input
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
@@ -557,7 +561,9 @@ function SellerDetailContent() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1">Phone</label>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Phone <span className="text-red-500">*</span>
+              </label>
               <input
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
@@ -575,7 +581,9 @@ function SellerDetailContent() {
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-gray-600 mb-1">Address</label>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Address <span className="text-red-500">*</span>
+              </label>
               <input
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
@@ -767,7 +775,9 @@ function SellerDetailContent() {
           {cityName && <p className="text-[11px] text-gray-400">Header location: {cityName}</p>}
           <form onSubmit={handleBusinessLocation} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-gray-600 mb-1">Address</label>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Address <span className="text-red-500">*</span>
+              </label>
               <input
                 value={bizAddress}
                 onChange={(e) => setBizAddress(e.target.value)}

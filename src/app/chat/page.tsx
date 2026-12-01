@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { Suspense, useEffect, useState, useRef } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   MessageSquare,
   Send,
@@ -17,7 +18,39 @@ import { Conversation, ChatMessage } from "@/types";
 import { chatWs } from "@/lib/chat/ws";
 import { toast } from "@/lib/toast";
 
-export default function ChatPage() {
+function getParticipantName(conv: Conversation, currentUserId?: string): string {
+  if (conv.participant_name) return conv.participant_name;
+  const other =
+    currentUserId && conv.buyer_id === currentUserId
+      ? conv.seller
+      : currentUserId && conv.seller_id === currentUserId
+        ? conv.buyer
+        : conv.seller || conv.buyer;
+  if (other) {
+    const fullName = other.name?.trim() || [other.first_name, other.last_name].filter(Boolean).join(" ").trim();
+    if (fullName) return fullName;
+  }
+  return "Merchant";
+}
+
+function getLastMessagePreview(conv: Conversation): string {
+  if (typeof conv.last_message === "string" && conv.last_message.trim()) {
+    return conv.last_message;
+  }
+  if (conv.last_message && typeof conv.last_message === "object" && conv.last_message.content) {
+    return conv.last_message.content;
+  }
+  if (conv.content) return conv.content;
+  return "Tap to chat...";
+}
+
+function ChatPageContent() {
+  const searchParams = useSearchParams();
+  const productIdParam = searchParams.get("product_id");
+  const serviceIdParam = searchParams.get("service_id");
+  const sellerIdParam = searchParams.get("seller_id") || undefined;
+  const providerIdParam = searchParams.get("provider_id") || undefined;
+
   const user = useSessionUser();
   const isAuthenticated = useIsAuthenticated();
   const [conversations, setConversations] = useState<Conversation[]>([]);
@@ -57,10 +90,38 @@ export default function ChatPage() {
       }
     });
 
-    api.chat
-      .getConversations()
-      .then((data) => {
-        const convList = Array.isArray(data) ? data : [];
+    const initConversations = async () => {
+      try {
+        const data = await api.chat.getConversations();
+        let convList = Array.isArray(data) ? data : [];
+
+        const productId = productIdParam ? Number(productIdParam) : undefined;
+        const serviceId = serviceIdParam ? Number(serviceIdParam) : undefined;
+
+        if ((productId && !Number.isNaN(productId)) || (serviceId && !Number.isNaN(serviceId))) {
+          try {
+            const created = await api.chat.createConversation({
+              ...(productId && !Number.isNaN(productId) ? { product_id: productId } : {}),
+              ...(serviceId && !Number.isNaN(serviceId) ? { service_id: serviceId } : {}),
+              ...(sellerIdParam ? { seller_id: sellerIdParam } : {}),
+              ...(providerIdParam ? { provider_id: providerIdParam } : {}),
+            });
+            const createdKey = created.id || created.conversation_id;
+            if (createdKey != null) {
+              if (!convList.some((c) => String(c.id || c.conversation_id) === String(createdKey))) {
+                convList = [created, ...convList];
+              }
+              setConversations(convList);
+              setLoadingMsgs(true);
+              setSelectedConvId(createdKey);
+              setMobileThreadOpen(true);
+              return;
+            }
+          } catch (err: unknown) {
+            toast.error(err instanceof Error ? err.message : "Unable to start conversation");
+          }
+        }
+
         setConversations(convList);
         const isDesktop =
           typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches;
@@ -68,14 +129,19 @@ export default function ChatPage() {
           setLoadingMsgs(true);
           setSelectedConvId(convList[0].id || convList[0].conversation_id || 1);
         }
-      })
-      .catch(() => setConversations([]))
-      .finally(() => setLoadingConvs(false));
+      } catch {
+        setConversations([]);
+      } finally {
+        setLoadingConvs(false);
+      }
+    };
+
+    initConversations();
 
     return () => {
       unsubscribe();
     };
-  }, [isAuthenticated]);
+  }, [isAuthenticated, productIdParam, serviceIdParam, sellerIdParam, providerIdParam]);
 
   useEffect(() => {
     if (!selectedConvId) return;
@@ -179,14 +245,21 @@ export default function ChatPage() {
                 <Loader2 className="w-6 h-6 text-[var(--primary)] animate-spin mx-auto" />
               </div>
             ) : conversations.length === 0 ? (
-              <div className="p-8 text-center text-xs text-gray-400 space-y-2">
+              <div className="p-8 text-center text-xs text-gray-400 space-y-3">
                 <MessageSquare className="w-8 h-8 mx-auto text-gray-300" />
                 <p>No chat conversations yet. Reach out to any store owner from their product page.</p>
+                <Link
+                  href="/products"
+                  className="inline-flex px-4 py-2 rounded-full shopcart-btn-primary text-[11px] font-bold"
+                >
+                  Browse Products
+                </Link>
               </div>
             ) : (
               conversations.map((conv) => {
                 const convKey = conv.id || conv.conversation_id || 1;
                 const isSelected = String(convKey) === String(selectedConvId);
+                const participantName = getParticipantName(conv, user?.id);
 
                 return (
                   <button
@@ -198,13 +271,13 @@ export default function ChatPage() {
                     }`}
                   >
                     <div className="w-10 h-10 rounded-2xl bg-[var(--primary)] text-white flex items-center justify-center font-bold text-xs uppercase shrink-0">
-                      {conv.participant_name ? conv.participant_name[0] : <Store className="w-4 h-4" />}
+                      {participantName !== "Merchant" ? participantName[0] : <Store className="w-4 h-4" />}
                     </div>
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-bold text-xs text-gray-900 truncate">
-                          {conv.participant_name || "Merchant"}
+                          {participantName}
                         </span>
                         {conv.unread_count != null && conv.unread_count > 0 && (
                           <span className="w-4 h-4 rounded-full bg-[var(--accent-green)] text-[var(--primary-dark)] font-bold text-[10px] flex items-center justify-center shrink-0">
@@ -213,7 +286,7 @@ export default function ChatPage() {
                         )}
                       </div>
                       <p className="text-[11px] text-gray-500 truncate mt-0.5">
-                        {conv.last_message || "Tap to chat..."}
+                        {getLastMessagePreview(conv)}
                       </p>
                     </div>
                   </button>
@@ -240,11 +313,15 @@ export default function ChatPage() {
             </button>
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-[var(--primary)] flex items-center justify-center font-bold text-xs shrink-0">
-                {activeConv?.participant_name ? activeConv.participant_name[0] : <Store className="w-5 h-5" />}
+                {activeConv && getParticipantName(activeConv, user?.id) !== "Merchant" ? (
+                  getParticipantName(activeConv, user?.id)[0]
+                ) : (
+                  <Store className="w-5 h-5" />
+                )}
               </div>
               <div className="min-w-0">
                 <h3 className="font-bold text-sm text-gray-900 truncate">
-                  {activeConv?.participant_name || "Merchant Chat"}
+                  {activeConv ? getParticipantName(activeConv, user?.id) : "Merchant Chat"}
                 </h3>
                 <span className="text-[10px] text-emerald-700 font-semibold flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -288,7 +365,7 @@ export default function ChatPage() {
                       {msg.content}
                     </div>
                     <span className="text-[9px] text-gray-400 mt-1 px-1">
-                      {new Date(msg.timestamp).toLocaleTimeString([], {
+                      {new Date(msg.created_at || msg.timestamp || Date.now()).toLocaleTimeString([], {
                         hour: "2-digit",
                         minute: "2-digit",
                       })}
@@ -327,5 +404,19 @@ export default function ChatPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function ChatPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="py-20 text-center">
+          <Loader2 className="w-8 h-8 text-[var(--primary)] animate-spin mx-auto" />
+        </div>
+      }
+    >
+      <ChatPageContent />
+    </Suspense>
   );
 }

@@ -47,6 +47,33 @@ export default function ServiceDetailPage() {
       .finally(() => setLoading(false));
   }, [serviceId]);
 
+  const resolveBookingType = (categoryName?: string): "health" | "home" | "transport" => {
+    const normalized = (categoryName || "").toLowerCase();
+    if (/health|medical|doctor|clinic|pharma|wellness/.test(normalized)) return "health";
+    if (/transport|taxi|cab|delivery|moving|logistics/.test(normalized)) return "transport";
+    return "home";
+  };
+
+  const toScheduledAtISO = (dateStr: string, timeStr: string): string | null => {
+    const dateParts = dateStr.split("-").map(Number);
+    const timeMatch = timeStr.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+    if (dateParts.length !== 3 || dateParts.some(Number.isNaN) || !timeMatch) {
+      return null;
+    }
+    const [year, month, day] = dateParts;
+    let hours = Number(timeMatch[1]);
+    const minutes = Number(timeMatch[2]);
+    const period = timeMatch[3].toUpperCase();
+    if (period === "PM" && hours !== 12) hours += 12;
+    if (period === "AM" && hours === 12) hours = 0;
+
+    const scheduledDate = new Date(year, month - 1, day, hours, minutes, 0, 0);
+    if (Number.isNaN(scheduledDate.getTime())) {
+      return null;
+    }
+    return scheduledDate.toISOString();
+  };
+
   const handleCreateBooking = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -60,17 +87,20 @@ export default function ServiceDetailPage() {
       return;
     }
 
+    const scheduledAt = toScheduledAtISO(bookingDate, bookingTime);
+    if (!scheduledAt) {
+      setErrorMsg("Please select a valid date and time slot.");
+      return;
+    }
+
     setIsSubmitting(true);
     setErrorMsg("");
-
-    const scheduledTime = `${bookingDate} ${bookingTime}`;
 
     try {
       const booking = await api.services.createBooking({
         service_id: Number(serviceId),
-        booking_time: scheduledTime,
-        address: address.trim(),
-        notes: notes.trim() || undefined,
+        type: resolveBookingType(service?.category?.name),
+        scheduled_at: scheduledAt,
       });
 
       setCreatedBookingId(booking.id);

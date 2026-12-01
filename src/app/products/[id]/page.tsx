@@ -370,7 +370,7 @@ export default function ProductDetailPage() {
             </div>
 
             <Link
-              href="/chat"
+              href={`/chat?product_id=${product.id}&seller_id=${encodeURIComponent(product.seller_id)}`}
               className="w-full sm:w-auto text-center px-3.5 py-2.5 min-h-[44px] rounded-full border border-gray-300 text-xs font-semibold text-gray-700 hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors flex items-center justify-center"
             >
               Chat Seller

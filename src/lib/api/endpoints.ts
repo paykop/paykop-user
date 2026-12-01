@@ -353,14 +353,20 @@ export const api = {
   },
 
   wishlist: {
-    list: () => apiClient<WishlistItem[]>("/wishlist"),
+    list: async (): Promise<WishlistItem[]> => {
+      const res = await apiClient<WishlistItem[] | { wishlist?: WishlistItem[]; data?: WishlistItem[] }>("/wishlist");
+      if (Array.isArray(res)) return res;
+      if (res && Array.isArray(res.wishlist)) return res.wishlist;
+      if (res && Array.isArray(res.data)) return res.data;
+      return [];
+    },
     add: (productId: number) =>
       apiClient<{ message: string }>("/wishlist", {
         method: "POST",
-        body: JSON.stringify({ product_id: productId }),
+        body: JSON.stringify({ target_type: "product", target_id: productId }),
       }),
-    remove: (productId: number) =>
-      apiClient<{ message: string }>(`/wishlist/${productId}`, {
+    remove: (idOrProductId: number) =>
+      apiClient<{ message: string }>(`/wishlist/${idOrProductId}`, {
         method: "DELETE",
       }),
   },
@@ -466,16 +472,23 @@ export const api = {
 
     createBooking: (data: {
       service_id: number;
-      booking_time: string;
-      address?: string;
-      notes?: string;
+      type: string;
+      scheduled_at: string;
+      payment_method?: "online" | "cash";
+      address_id?: string;
     }) =>
       apiClient<Booking>("/bookings", {
         method: "POST",
         body: JSON.stringify(data),
       }),
 
-    getBuyerBookings: () => apiClient<Booking[]>("/buyer/bookings"),
+    getBuyerBookings: async (): Promise<Booking[]> => {
+      const res = await apiClient<Booking[] | { bookings?: Booking[]; data?: Booking[] }>("/buyer/bookings");
+      if (Array.isArray(res)) return res;
+      if (res && Array.isArray(res.bookings)) return res.bookings;
+      if (res && Array.isArray(res.data)) return res.data;
+      return [];
+    },
     getBookingById: (id: number | string) => apiClient<Booking>(`/bookings/${id}`),
     getBookingStatus: (id: number | string) =>
       apiClient<BookingStatusResponse>(`/bookings/${id}/status`),
@@ -671,14 +684,33 @@ export const api = {
 
   // ── Chat ─────────────────────────────────────────────────────────────────
   chat: {
-    createConversation: (participantId: string) =>
+    createConversation: (payload: {
+      product_id?: number;
+      service_id?: number;
+      seller_id?: string;
+      provider_id?: string;
+      participant_id?: string;
+    } | string) =>
       apiClient<Conversation>("/chat/conversations", {
         method: "POST",
-        body: JSON.stringify({ participant_id: participantId }),
+        body: JSON.stringify(
+          typeof payload === "string" ? { participant_id: payload } : payload
+        ),
       }),
-    getConversations: () => apiClient<Conversation[]>("/chat/conversations"),
-    getMessages: (conversationId: number | string) =>
-      apiClient<ChatMessage[]>(`/chat/conversations/${conversationId}/messages`),
+    getConversations: async (): Promise<Conversation[]> => {
+      const res = await apiClient<Conversation[] | { data?: Conversation[] }>("/chat/conversations");
+      if (Array.isArray(res)) return res;
+      if (res && Array.isArray(res.data)) return res.data;
+      return [];
+    },
+    getMessages: async (conversationId: number | string): Promise<ChatMessage[]> => {
+      const res = await apiClient<ChatMessage[] | { data?: ChatMessage[] }>(
+        `/chat/conversations/${conversationId}/messages`
+      );
+      if (Array.isArray(res)) return res;
+      if (res && Array.isArray(res.data)) return res.data;
+      return [];
+    },
     sendMessage: (conversationId: number | string, content: string) =>
       apiClient<ChatMessage>(`/chat/conversations/${conversationId}/messages`, {
         method: "POST",
@@ -745,7 +777,13 @@ export const api = {
       apiClient<{ message: string }>(`/seller/products/${id}`, {
         method: "DELETE",
       }),
-    getProviderBookings: () => apiClient<Booking[]>("/provider/bookings"),
+    getProviderBookings: async (): Promise<Booking[]> => {
+      const res = await apiClient<Booking[] | { bookings?: Booking[]; data?: Booking[] }>("/provider/bookings");
+      if (Array.isArray(res)) return res;
+      if (res && Array.isArray(res.bookings)) return res.bookings;
+      if (res && Array.isArray(res.data)) return res.data;
+      return [];
+    },
     updateBookingStatus: (bookingId: number, status: string) =>
       apiClient<{ message: string }>(`/provider/bookings/${bookingId}/status`, {
         method: "PUT",

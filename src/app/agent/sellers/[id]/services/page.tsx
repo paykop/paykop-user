@@ -165,7 +165,9 @@ function CreateServiceContent() {
       ) : (
         <form onSubmit={handleSubmit} className="shopcart-card p-6 bg-white space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">Title</label>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">
+              Title <span className="text-red-500">*</span>
+            </label>
             <input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -184,7 +186,9 @@ function CreateServiceContent() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1">Base fee (₹)</label>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Base fee (₹) <span className="text-red-500">*</span>
+              </label>
               <input
                 type="number"
                 min="1"
@@ -196,7 +200,9 @@ function CreateServiceContent() {
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-600 mb-1">Category</label>
+              <label className="block text-xs font-semibold text-gray-600 mb-1">
+                Category <span className="text-red-500">*</span>
+              </label>
               <select
                 value={categoryId}
                 onChange={(e) => setCategoryId(Number(e.target.value))}
@@ -213,7 +219,9 @@ function CreateServiceContent() {
             </div>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">Address</label>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">
+              Address <span className="text-red-500">*</span>
+            </label>
             <input
               value={address}
               onChange={(e) => setAddress(e.target.value)}
@@ -240,7 +248,9 @@ function CreateServiceContent() {
             </div>
           </div>
           <div>
-            <label className="block text-xs font-semibold text-gray-600 mb-1">Schedule info (JSON)</label>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">
+              Schedule info (JSON) <span className="text-red-500">*</span>
+            </label>
             <textarea
               value={scheduleInfo}
               onChange={(e) => setScheduleInfo(e.target.value)}
